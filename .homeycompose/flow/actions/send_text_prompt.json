@@ -19,7 +19,8 @@
         { "id": "openai", "title": { "en": "OpenAI" } },
         { "id": "gemini", "title": { "en": "Google Gemini" } },
         { "id": "claude", "title": { "en": "Anthropic Claude" } },
-        { "id": "openai_compatible", "title": { "en": "OpenAI-Compatible / Local" } }
+        { "id": "openai_compatible", "title": { "en": "OpenAI-Compatible / Local" } },
+        { "id": "ollama", "title": { "en": "Ollama" } }
       ]
     },
     {

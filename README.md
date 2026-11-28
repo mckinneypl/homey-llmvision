@@ -1,4 +1,4 @@
-# LLMVision for Homey Pro — v1.7.0
+# LLMVision for Homey Pro — v1.8.0
 
 Unofficial, source-only community handoff. **Not a published Homey App Store release.**
 
@@ -28,7 +28,21 @@ for helping inspire this project.
 
 ## Provider configuration
 
-The existing app supports OpenAI, Gemini, and Claude provider integrations. Configure each provider through the **existing application settings/flow cards** and supply your own credentials. No credentials are included. Check the app's existing setting names and model availability before use. Provider availability, model names, quotas, and costs are controlled by their respective providers.
+LLMVision supports OpenAI, Google Gemini, Anthropic Claude, and Ollama.
+Configure the providers you use in the app settings and select one on the Flow card.
+
+### Ollama on Homey Pro
+
+1. In LLMVision settings, enter the Ollama server URL reachable from Homey Pro,
+   such as `http://192.168.1.100:11434`, and the exact model name from `ollama list`.
+   For image cards, choose an installed vision model such as `qwen2.5vl:3b`.
+2. Save the settings, then click **Test Saved Connection** to check that Homey can
+   reach the server and find the model.
+3. Select **Ollama** on an existing analysis card or **Send Text Prompt**. Leave
+   the model field empty to use the configured default.
+
+Start with one snapshot before testing larger batches. Homey sends image data to
+the configured Ollama server. Use an installed local model for on-premises inference.
 
 ## Working baseline reported by original developer
 
@@ -52,7 +66,6 @@ These are developer-reported capabilities, **not independently regression-tested
 - Behavior depends on camera event timing, image quality, provider response times, and rate limits.
 - AI detections and classifications can be incorrect; validate against real-world activity.
 - Existing app settings and external MQTT/broker configuration are not bundled.
-- No new cards, features, or fixes are part of this handoff.
 - Future enhancements and community-supported development are **planned/optional, not included or promised**.
 
 ## Community maintenance

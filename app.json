@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.percy.llmvision",
-  "version": "1.7.1",
+  "version": "1.8.0",
   "brandColor": "#2563EB",
   "compatibility": ">=12.4.0",
   "sdk": 3,
@@ -19,6 +19,12 @@
     "appliances"
   ],
   "permissions": [],
+  "api": {
+    "testOllamaConnection": {
+      "method": "GET",
+      "path": "/ollama/test"
+    }
+  },
   "images": {
     "small": "/assets/images/small.png",
     "large": "/assets/images/large.png",
@@ -244,6 +250,12 @@
                 "id": "openai_compatible",
                 "title": {
                   "en": "OpenAI-Compatible / Local"
+                }
+              },
+              {
+                "id": "ollama",
+                "title": {
+                  "en": "Ollama"
                 }
               }
             ]
@@ -471,6 +483,12 @@
                 "title": {
                   "en": "OpenAI-Compatible / Local"
                 }
+              },
+              {
+                "id": "ollama",
+                "title": {
+                  "en": "Ollama"
+                }
               }
             ]
           },
@@ -691,6 +709,12 @@
                 "title": {
                   "en": "OpenAI-Compatible / Local"
                 }
+              },
+              {
+                "id": "ollama",
+                "title": {
+                  "en": "Ollama"
+                }
               }
             ]
           },
@@ -784,6 +808,12 @@
                 "id": "openai_compatible",
                 "title": {
                   "en": "OpenAI-Compatible / Local"
+                }
+              },
+              {
+                "id": "ollama",
+                "title": {
+                  "en": "Ollama"
                 }
               }
             ]
@@ -998,6 +1028,12 @@
                 "id": "openai_compatible",
                 "title": {
                   "en": "OpenAI-Compatible / Local"
+                }
+              },
+              {
+                "id": "ollama",
+                "title": {
+                  "en": "Ollama"
                 }
               }
             ]

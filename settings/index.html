@@ -90,6 +90,24 @@
   <br>
 
   <fieldset>
+    <legend><strong>Ollama</strong></legend>
+
+    <div class="field row">
+      <label for="ollama_base_url">Server URL</label>
+      <input id="ollama_base_url" type="url" placeholder="http://192.168.1.100:11434">
+    </div>
+
+    <div class="field row">
+      <label for="ollama_default_model">Default Model</label>
+      <input id="ollama_default_model" type="text" placeholder="qwen2.5vl:3b">
+    </div>
+
+    <button id="test_ollama" type="button">Test Saved Connection</button>
+  </fieldset>
+
+  <br>
+
+  <fieldset>
     <legend><strong>OpenAI-Compatible / Local</strong></legend>
 
     <div class="field row">
@@ -135,6 +153,8 @@
         'gemini_default_model',
         'claude_api_key',
         'claude_default_model',
+        'ollama_base_url',
+        'ollama_default_model',
         'compatible_base_url',
         'compatible_api_key',
         'compatible_default_model'
@@ -179,6 +199,15 @@
 
         });
 
+      });
+
+      const testOllama = document.getElementById('test_ollama');
+      testOllama.addEventListener('click', () => {
+        testOllama.disabled = true;
+        Homey.api('GET', '/ollama/test', null, (error, result) => {
+          testOllama.disabled = false;
+          Homey.alert(error ? (error.message || String(error)) : `Homey reached Ollama. Model installed: ${result.model}`);
+        });
       });
 
       Homey.ready();

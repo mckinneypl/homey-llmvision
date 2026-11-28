@@ -42,7 +42,8 @@
           "title": {
             "en": "OpenAI-Compatible / Local"
           }
-        }
+        },
+        { "id": "ollama", "title": { "en": "Ollama" } }
       ]
     },
     {
