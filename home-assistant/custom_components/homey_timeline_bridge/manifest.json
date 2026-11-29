@@ -1,0 +1,11 @@
+{
+  "domain": "homey_timeline_bridge",
+  "name": "Homey Timeline Bridge",
+  "version": "1.0.0",
+  "documentation": "https://github.com/mckinneypl/homey-llmvision",
+  "dependencies": [],
+  "requirements": [],
+  "codeowners": [],
+  "iot_class": "local_push",
+  "integration_type": "service"
+}

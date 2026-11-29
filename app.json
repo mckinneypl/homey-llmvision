@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.percy.llmvision",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "brandColor": "#2563EB",
   "compatibility": ">=12.4.0",
   "sdk": 3,
@@ -23,6 +23,10 @@
     "testOllamaConnection": {
       "method": "GET",
       "path": "/ollama/test"
+    },
+    "testTimelineConnection": {
+      "method": "GET",
+      "path": "/timeline/test"
     }
   },
   "images": {
@@ -987,6 +991,193 @@
           }
         ],
         "id": "clear_image_batch"
+      },
+      {
+        "title": {
+          "en": "Publish Analysis with Image Token"
+        },
+        "titleFormatted": {
+          "en": "Publish [[event_name]] from [[camera_name]] to Home Assistant Timeline with [[droptoken]], summary [[summary]], activity [[activity]], security level [[security_level]], confidence [[confidence]]"
+        },
+        "hint": {
+          "en": "Publish an image and analysis results through local MQTT without public image URLs."
+        },
+        "droptoken": [
+          "image"
+        ],
+        "args": [
+          {
+            "type": "text",
+            "name": "event_name",
+            "title": {
+              "en": "Event Name"
+            },
+            "placeholder": {
+              "en": "Camera Activity"
+            }
+          },
+          {
+            "type": "text",
+            "name": "camera_name",
+            "title": {
+              "en": "Camera Name"
+            },
+            "placeholder": {
+              "en": "Camera name"
+            }
+          },
+          {
+            "type": "text",
+            "name": "summary",
+            "title": {
+              "en": "Summary"
+            },
+            "placeholder": {
+              "en": "Analysis summary token"
+            }
+          },
+          {
+            "type": "text",
+            "name": "activity",
+            "title": {
+              "en": "Activity"
+            },
+            "placeholder": {
+              "en": "Activity token"
+            }
+          },
+          {
+            "type": "text",
+            "name": "security_level",
+            "title": {
+              "en": "Security Level"
+            },
+            "placeholder": {
+              "en": "Security level token"
+            }
+          },
+          {
+            "type": "number",
+            "name": "confidence",
+            "title": {
+              "en": "Confidence"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "published",
+            "type": "boolean",
+            "title": {
+              "en": "Published"
+            }
+          },
+          {
+            "name": "event_id",
+            "type": "string",
+            "title": {
+              "en": "Event ID"
+            }
+          }
+        ],
+        "id": "publish_ha_timeline"
+      },
+      {
+        "title": {
+          "en": "Publish Analysis with Image URL"
+        },
+        "titleFormatted": {
+          "en": "Publish [[event_name]] from [[camera_name]] with image URL [[image_url]], summary [[summary]], activity [[activity]], security level [[security_level]], confidence [[confidence]]"
+        },
+        "hint": {
+          "en": "Publish analysis results and an HTTP or HTTPS image URL to Home Assistant through MQTT."
+        },
+        "args": [
+          {
+            "type": "text",
+            "name": "image_url",
+            "title": {
+              "en": "Image URL"
+            },
+            "placeholder": {
+              "en": "http://local-address/image.jpg"
+            }
+          },
+          {
+            "type": "text",
+            "name": "event_name",
+            "title": {
+              "en": "Event Name"
+            },
+            "placeholder": {
+              "en": "Camera Activity"
+            }
+          },
+          {
+            "type": "text",
+            "name": "camera_name",
+            "title": {
+              "en": "Camera Name"
+            },
+            "placeholder": {
+              "en": "Camera name"
+            }
+          },
+          {
+            "type": "text",
+            "name": "summary",
+            "title": {
+              "en": "Summary"
+            },
+            "placeholder": {
+              "en": "Analysis summary token"
+            }
+          },
+          {
+            "type": "text",
+            "name": "activity",
+            "title": {
+              "en": "Activity"
+            },
+            "placeholder": {
+              "en": "Activity token"
+            }
+          },
+          {
+            "type": "text",
+            "name": "security_level",
+            "title": {
+              "en": "Security Level"
+            },
+            "placeholder": {
+              "en": "Security level token"
+            }
+          },
+          {
+            "type": "number",
+            "name": "confidence",
+            "title": {
+              "en": "Confidence"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "published",
+            "type": "boolean",
+            "title": {
+              "en": "Published"
+            }
+          },
+          {
+            "name": "event_id",
+            "type": "string",
+            "title": {
+              "en": "Event ID"
+            }
+          }
+        ],
+        "id": "publish_ha_timeline_url"
       },
       {
         "title": {

@@ -1,0 +1,8 @@
+home-assistant/
+README.txt
+*.zip
+*.bak
+*.backup
+*.log
+.env
+.env.*

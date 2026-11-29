@@ -1,10 +1,13 @@
 {
   "name": "com.percy.llmvision",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "main": "app.js",
   "scripts": {},
   "devDependencies": {
     "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12"
   },
-  "homeyVersion": "1.5.1"
+  "homeyVersion": "1.5.1",
+  "dependencies": {
+    "mqtt": "^5.16.1"
+  }
 }

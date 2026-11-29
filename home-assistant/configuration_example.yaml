@@ -1,0 +1,8 @@
+# Merge these entries into your existing configuration.
+# Do not duplicate an existing integration entry.
+
+homey_timeline_bridge:
+  snapshot_dir: /media/llmvision/snapshots
+
+# For URL publishing, configure the native Downloader
+# integration to use the same snapshot directory.

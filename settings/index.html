@@ -140,6 +140,73 @@
 
   <br>
 
+
+  <fieldset>
+    <legend>
+      <strong>Home Assistant Timeline Integration</strong>
+    </legend>
+
+    <p>
+      Optional local MQTT integration for publishing
+      camera analysis results and images to Home Assistant.
+      No public image URLs are required.
+    </p>
+
+    <div class="field row">
+      <label for="timeline_enabled">Integration</label>
+      <select id="timeline_enabled">
+        <option value="false">Disabled</option>
+        <option value="true">Enabled</option>
+      </select>
+    </div>
+
+    <div class="field row">
+      <label for="timeline_mqtt_url">MQTT Broker URL</label>
+      <input
+        id="timeline_mqtt_url"
+        type="text"
+        placeholder="mqtt://192.168.1.100:1883"
+      >
+    </div>
+
+    <div class="field row">
+      <label for="timeline_mqtt_username">MQTT Username</label>
+      <input
+        id="timeline_mqtt_username"
+        type="text"
+        placeholder="Optional"
+      >
+    </div>
+
+    <div class="field row">
+      <label for="timeline_mqtt_password">MQTT Password</label>
+      <input
+        id="timeline_mqtt_password"
+        type="password"
+        placeholder="Optional"
+      >
+    </div>
+
+    <div class="field row">
+      <label for="timeline_mqtt_topic">MQTT Topic</label>
+      <input
+        id="timeline_mqtt_topic"
+        type="text"
+        value="homey/llmvision/timeline/event"
+      >
+    </div>
+
+  </fieldset>
+
+  <br>
+
+
+  <button id="test_mqtt" type="button">
+    Test Saved MQTT Connection
+  </button>
+
+  <br><br>
+
   <button id="save" class="right">Save Settings</button>
 
   <script type="text/javascript">
@@ -157,7 +224,12 @@
         'ollama_default_model',
         'compatible_base_url',
         'compatible_api_key',
-        'compatible_default_model'
+        'compatible_default_model',
+        'timeline_enabled',
+        'timeline_mqtt_url',
+        'timeline_mqtt_username',
+        'timeline_mqtt_password',
+        'timeline_mqtt_topic'
       ];
 
       settings.forEach(key => {
@@ -208,6 +280,38 @@
           testOllama.disabled = false;
           Homey.alert(error ? (error.message || String(error)) : `Homey reached Ollama. Model installed: ${result.model}`);
         });
+      });
+
+      const testMQTT =
+        document.getElementById('test_mqtt');
+
+      testMQTT.addEventListener('click', () => {
+
+        testMQTT.disabled = true;
+
+        Homey.api(
+          'GET',
+          '/timeline/test',
+          null,
+          (error, result) => {
+
+            testMQTT.disabled = false;
+
+            if (error) {
+              Homey.alert(
+                error.message || String(error)
+              );
+              return;
+            }
+
+            Homey.alert(
+              'MQTT connection successful. ' +
+              result.protocol + '. ' +
+              'Response time: ' +
+              result.latency_ms + ' ms.'
+            );
+          }
+        );
       });
 
       Homey.ready();

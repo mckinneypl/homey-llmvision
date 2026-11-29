@@ -1,4 +1,4 @@
-# LLMVision for Homey Pro — v1.8.0
+# LLMVision for Homey Pro — v1.9.0
 
 Unofficial, source-only community handoff. **Not a published Homey App Store release.**
 
@@ -44,6 +44,57 @@ Configure the providers you use in the app settings and select one on the Flow c
 Start with one snapshot before testing larger batches. Homey sends image data to
 the configured Ollama server. Use an installed local model for on-premises inference.
 
+
+## Optional Home Assistant Timeline Integration
+
+Version 1.9.0 introduces two independent action cards.
+
+### Publish Analysis with Image URL
+
+Publishes analysis results and an HTTP or HTTPS image URL
+through MQTT. Images may originate from Media Store, a NAS,
+a camera snapshot endpoint, or another accessible source.
+
+### Publish Analysis with Image Token
+
+Transfers the actual image and analysis results through MQTT
+without requiring Media Store, public image URLs, or
+HomeyScripts.
+
+The direct image-token method requires the optional
+Homey Timeline Bridge on Home Assistant.
+
+### MQTT configuration
+
+In LLMVision app settings:
+
+1. Enable Home Assistant Timeline Integration.
+2. Enter the MQTT broker URL.
+3. Enter credentials if authentication is required.
+4. Configure the MQTT topic.
+5. Save settings.
+6. Select Test Saved MQTT Connection.
+
+Example broker URL: `mqtt://192.168.1.100:1883`
+
+Default topic: `homey/llmvision/timeline/event`
+
+The connection test verifies connectivity and authentication.
+It does not verify publishing permissions or Timeline creation.
+
+MQTT 3.1.1 is supported. MQTT over TLS may be configured
+using an mqtts:// broker URL.
+
+### Home Assistant setup
+
+See the [Home Assistant installation guide](home-assistant/README.md)
+for the companion integration, configuration, receiving automation,
+and troubleshooting instructions.
+
+This integration is disabled by default. Users who do not use
+Home Assistant can continue using all existing AI analysis cards
+without configuring MQTT.
+
 ## Working baseline reported by original developer
 
 - OpenAI multi-frame and multi-camera analysis
@@ -57,7 +108,7 @@ These are developer-reported capabilities, **not independently regression-tested
 
 ## Flow cards declared in manifest
 
-- **Actions:** `add_image_to_batch`, `add_multiple_images_to_batch`, `analyze_camera_activity`, `analyze_image_batch`, `analyze_single_image`, `analyze_single_image_structured`, `clear_image_batch`, `send_text_prompt`
+- **Actions:** `add_image_to_batch`, `add_multiple_images_to_batch`, `analyze_camera_activity`, `analyze_image_batch`, `analyze_single_image`, `analyze_single_image_structured`, `clear_image_batch`, `send_text_prompt`, `publish_ha_timeline`, `publish_ha_timeline_url`
 - **Conditions:** None declared in app.json
 - **Triggers:** None declared in app.json
 

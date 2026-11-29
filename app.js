@@ -3,6 +3,7 @@
 const Homey = require('homey');
 const ProviderManager = require('./lib/ProviderManager');
 const ImageBatchManager = require('./lib/ImageBatchManager');
+const TimelinePublisher = require('./lib/TimelinePublisher');
 
 class LLMVisionApp extends Homey.App {
 
@@ -223,6 +224,71 @@ class LLMVisionApp extends Homey.App {
 
         return this.imageBatchManager
           .analyzeBatch(args);
+      });
+
+    /*
+     * Optional Home Assistant Timeline integration.
+     */
+    this.timelinePublisher =
+      new TimelinePublisher(this.homey);
+
+    const publishHATimeline =
+      this.homey.flow.getActionCard(
+        'publish_ha_timeline',
+      );
+
+    publishHATimeline.registerRunListener(
+      async (args) => {
+        try {
+          const result =
+            await this.timelinePublisher.publish(args);
+
+          this.log(
+            'Timeline event published:',
+            result.event_id,
+          );
+
+          return result;
+
+        } catch (error) {
+          this.error(
+            'Timeline publishing failed:',
+            error.message,
+          );
+
+          throw error;
+        }
+      },
+    );
+
+    /*
+     * Publish Timeline analysis using an image URL.
+     */
+    this.homey.flow
+      .getActionCard('publish_ha_timeline_url')
+      .registerRunListener(async (args) => {
+
+        try {
+
+          const result =
+            await this.timelinePublisher.publish(args);
+
+          this.log(
+            'Timeline URL event published:',
+            result.event_id,
+          );
+
+          return result;
+
+        } catch (error) {
+
+          this.error(
+            'Timeline URL publishing failed:',
+            error.message,
+          );
+
+          throw error;
+        }
       });
 
     this.log(

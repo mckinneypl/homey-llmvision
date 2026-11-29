@@ -5,3 +5,8 @@ module.exports = {
     return homey.app.providerManager.testOllamaConnection();
   },
 };
+
+module.exports.testTimelineConnection =
+  async ({ homey }) => {
+    return homey.app.timelinePublisher.testConnection();
+  };

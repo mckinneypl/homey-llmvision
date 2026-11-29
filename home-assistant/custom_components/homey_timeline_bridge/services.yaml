@@ -1,0 +1,23 @@
+save_image:
+  name: Save Timeline Image
+  description: Save a Base64 image to local Timeline storage.
+  fields:
+    event_id:
+      name: Event ID
+      required: true
+      selector:
+        text:
+    image_data:
+      name: Base64 Image
+      required: true
+      selector:
+        text:
+          multiline: true
+    content_type:
+      name: Image Format
+      required: true
+      selector:
+        select:
+          options:
+            - image/jpeg
+            - image/png

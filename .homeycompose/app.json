@@ -1,6 +1,6 @@
 {
   "id": "com.percy.llmvision",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "brandColor": "#2563EB",
   "compatibility": ">=12.4.0",
   "sdk": 3,
@@ -22,6 +22,10 @@
     "testOllamaConnection": {
       "method": "GET",
       "path": "/ollama/test"
+    },
+    "testTimelineConnection": {
+      "method": "GET",
+      "path": "/timeline/test"
     }
   },
   "images": {

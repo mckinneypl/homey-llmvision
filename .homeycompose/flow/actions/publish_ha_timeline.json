@@ -1,0 +1,89 @@
+{
+  "title": {
+    "en": "Publish Analysis with Image Token"
+  },
+  "titleFormatted": {
+    "en": "Publish [[event_name]] from [[camera_name]] to Home Assistant Timeline with [[droptoken]], summary [[summary]], activity [[activity]], security level [[security_level]], confidence [[confidence]]"
+  },
+  "hint": {
+    "en": "Publish an image and analysis results through local MQTT without public image URLs."
+  },
+  "droptoken": [
+    "image"
+  ],
+  "args": [
+    {
+      "type": "text",
+      "name": "event_name",
+      "title": {
+        "en": "Event Name"
+      },
+      "placeholder": {
+        "en": "Camera Activity"
+      }
+    },
+    {
+      "type": "text",
+      "name": "camera_name",
+      "title": {
+        "en": "Camera Name"
+      },
+      "placeholder": {
+        "en": "Camera name"
+      }
+    },
+    {
+      "type": "text",
+      "name": "summary",
+      "title": {
+        "en": "Summary"
+      },
+      "placeholder": {
+        "en": "Analysis summary token"
+      }
+    },
+    {
+      "type": "text",
+      "name": "activity",
+      "title": {
+        "en": "Activity"
+      },
+      "placeholder": {
+        "en": "Activity token"
+      }
+    },
+    {
+      "type": "text",
+      "name": "security_level",
+      "title": {
+        "en": "Security Level"
+      },
+      "placeholder": {
+        "en": "Security level token"
+      }
+    },
+    {
+      "type": "number",
+      "name": "confidence",
+      "title": {
+        "en": "Confidence"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "published",
+      "type": "boolean",
+      "title": {
+        "en": "Published"
+      }
+    },
+    {
+      "name": "event_id",
+      "type": "string",
+      "title": {
+        "en": "Event ID"
+      }
+    }
+  ]
+}

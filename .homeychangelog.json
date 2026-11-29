@@ -1,0 +1,8 @@
+{
+  "1.8.0": {
+    "en": "Adds Ollama as a local provider for text prompts, single-image analysis, multi-frame camera activity, and multi-camera batches. Configure the server URL and model in app settings, then use Test Saved Connection to verify that Homey can reach Ollama and find the model."
+  },
+  "1.9.0": {
+    "en": "Adds optional Home Assistant Timeline integration with two new publishing cards supporting image URLs and direct image tokens. Includes configurable MQTT settings, a connection test, and a companion Home Assistant integration for local image storage. Existing analysis cards remain unchanged."
+  }
+}

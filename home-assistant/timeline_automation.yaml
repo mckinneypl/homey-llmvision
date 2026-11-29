@@ -1,0 +1,204 @@
+alias: Homey LLMVision - Universal Timeline Receiver
+description: >-
+  Receive analysis results and images from Homey LLMVision
+  v1.9.0 using either image URLs or direct image tokens.
+
+triggers:
+  - trigger: mqtt
+    options:
+      topic: homey/llmvision/timeline/event
+
+conditions:
+  - condition: template
+    value_template: >-
+      {% set e = trigger.payload_json | default({}, true) %}
+      {{ e is mapping
+         and e.get('schema_version') == 1
+         and e.get('event_id', '') != ''
+         and e.get('summary', '') | trim != ''
+         and (
+           (
+             e.get('image_source') == 'url'
+             and e.get('image_url', '') | string
+               is match('^https?://')
+           )
+           or
+           (
+             e.get('image_source') == 'token'
+             and e.get('image', {}) is mapping
+             and e.get('image', {}).get('encoding') == 'base64'
+             and e.get('image', {}).get('data', '') != ''
+             and e.get('image', {}).get('content_type')
+               in ['image/jpeg', 'image/png']
+           )
+         ) }}
+
+actions:
+  - alias: Read event information
+    variables:
+      event_id: "{{ trigger.payload_json.event_id }}"
+      event_name: "{{ trigger.payload_json.event_name }}"
+      camera_name: "{{ trigger.payload_json.camera_name | default('Unknown') }}"
+      summary: "{{ trigger.payload_json.summary }}"
+      activity: "{{ trigger.payload_json.activity | default('') }}"
+      security: "{{ trigger.payload_json.security_level | default('low', true) }}"
+      confidence: "{{ trigger.payload_json.confidence | default('Unknown') }}"
+      event_time: "{{ trigger.payload_json.timestamp }}"
+      image_source: "{{ trigger.payload_json.image_source }}"
+      image_url: "{{ trigger.payload_json.image_url | default('') }}"
+      snapshot_dir: /media/llmvision/snapshots
+      timeline_entity: input_boolean.homey_llmvision
+
+  - alias: Skip duplicate event
+    condition: template
+    value_template: >-
+      {{ event_id != states('input_text.homey_timeline_last_event_id') }}
+
+  - alias: Generate URL image filename
+    variables:
+      filename: "homey_{{ sha256(event_id)[:32] }}.jpg"
+
+  - alias: Process image source
+    choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ image_source == 'url' }}"
+        sequence:
+          - alias: Download and monitor image
+            parallel:
+              - sequence:
+                  - wait_for_trigger:
+                      - trigger: event
+                        event_type: downloader_download_completed
+                        event_data:
+                          filename: "{{ filename }}"
+                          url: "{{ image_url }}"
+                        id: success
+
+                      - trigger: event
+                        event_type: downloader_download_failed
+                        event_data:
+                          filename: "{{ filename }}"
+                          url: "{{ image_url }}"
+                        id: failure
+
+                    timeout:
+                      seconds: 20
+                    continue_on_timeout: true
+
+                  - if:
+                      - condition: template
+                        value_template: >-
+                          {{ not wait.completed
+                             or wait.trigger.id != 'success' }}
+                    then:
+                      - action: system_log.write
+                        data:
+                          level: warning
+                          logger: homey_timeline
+                          message: >-
+                            Timeline image download failed
+                            or timed out. Event {{ event_id }}.
+
+                      - stop: Timeline image download failed
+                        error: true
+
+              - sequence:
+                  - delay:
+                      milliseconds: 250
+
+                  - action: downloader.download_file
+                    data:
+                      url: "{{ image_url }}"
+                      filename: "{{ filename }}"
+                      overwrite: true
+
+      - conditions:
+          - condition: template
+            value_template: "{{ image_source == 'token' }}"
+        sequence:
+          - action: homey_timeline_bridge.save_image
+            data:
+              event_id: "{{ event_id }}"
+              content_type: "{{ trigger.payload_json.image.content_type }}"
+              image_data: "{{ trigger.payload_json.image.data }}"
+            response_variable: saved_image
+
+          - if:
+              - condition: template
+                value_template: >-
+                  {{ not (
+                     saved_image.exists | default(false)
+                     and saved_image.readable | default(false)
+                     and saved_image.verified | default(false)
+                  ) }}
+            then:
+              - stop: Timeline image verification failed
+                error: true
+
+  - alias: Determine final image path
+    variables:
+      final_image_path: >-
+        {% if image_source == 'token' %}
+          {{ saved_image.path }}
+        {% else %}
+          {{ snapshot_dir }}/{{ filename }}
+        {% endif %}
+
+  - alias: Create Timeline event
+    action: llmvision.create_event
+    data:
+      title: >-
+        {{ summary }} Security Level
+        {{ {'low': '🟢', 'medium': '🟡', 'high': '🔴'}
+           .get(security | lower, '⚪') }}
+        {{ security | upper }}
+
+      description: |-
+        {{ summary }}
+        Event: {{ event_name }}
+        Activity: {{ activity }}
+        Camera: {{ camera_name }}
+        Security Level: {{ security }}
+        Confidence: {{ confidence }}
+
+      label: >-
+        {% set s = summary | lower %}
+        {% if 'package' in s or 'deliver' in s %}
+          Delivery
+        {% elif 'vehicle' in s or 'car' in s
+           or 'suv' in s or 'truck' in s %}
+          Car
+        {% elif 'person' in s or 'visitor' in s
+           or 'walking' in s or 'people' in s
+           or 'resident' in s %}
+          Person
+        {% else %}
+          Homey AI
+        {% endif %}
+
+      camera_entity: "{{ timeline_entity }}"
+
+      image_path: "{{ final_image_path | trim }}"
+
+      start_time: >-
+        {% set t = as_datetime(event_time, none) %}
+        {{ (t if t is not none else now()).isoformat() }}
+
+      end_time: >-
+        {% set t = as_datetime(event_time, none) %}
+        {{ ((t if t is not none else now()) +
+           timedelta(minutes=1)).isoformat() }}
+
+  - alias: Remember successful event
+    action: input_text.set_value
+    target:
+      entity_id: input_text.homey_timeline_last_event_id
+    data:
+      value: "{{ event_id }}"
+
+mode: queued
+max: 20
+
+trace:
+  stored_traces: 3

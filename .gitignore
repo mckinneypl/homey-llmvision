@@ -1,0 +1,12 @@
+node_modules/
+.homeybuild/
+.env
+.env.*
+*.log
+*.zip
+*.bak
+*.backup
+__pycache__/
+*.pyc
+README.txt
+.DS_Store
